@@ -1,0 +1,54 @@
+<html>
+<head>
+<title>evaluador_meta.py</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #2aacb8;}
+.s5 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+evaluador_meta.py</font>
+</center></td></tr></table>
+<pre><span class="s0">import </span><span class="s1">re</span>
+<span class="s0">from </span><span class="s1">format_validator </span><span class="s0">import </span><span class="s1">validate_and_normalize</span><span class="s2">, </span><span class="s1">FormatError</span>
+
+<span class="s0">class </span><span class="s1">EvaluadorMeta</span><span class="s2">:</span>
+
+    <span class="s0">def </span><span class="s1">evaluar_respuesta</span><span class="s2">(</span><span class="s1">self</span><span class="s2">, </span><span class="s1">respuesta_raw</span><span class="s2">, </span><span class="s1">arquitectura</span><span class="s2">):</span>
+        <span class="s1">resultado </span><span class="s2">= {</span>
+            <span class="s3">&quot;errores&quot;</span><span class="s2">: [],</span>
+            <span class="s3">&quot;archivos_generados&quot;</span><span class="s2">: </span><span class="s4">0</span><span class="s2">,</span>
+            <span class="s3">&quot;coherencia&quot;</span><span class="s2">: </span><span class="s4">0.0</span>
+        <span class="s2">}</span>
+
+        <span class="s5"># 1. Validación de formato</span>
+        <span class="s0">try</span><span class="s2">:</span>
+            <span class="s1">respuesta </span><span class="s2">= </span><span class="s1">validate_and_normalize</span><span class="s2">(</span><span class="s1">respuesta_raw</span><span class="s2">)</span>
+        <span class="s0">except </span><span class="s1">FormatError </span><span class="s0">as </span><span class="s1">e</span><span class="s2">:</span>
+            <span class="s1">resultado</span><span class="s2">[</span><span class="s3">&quot;errores&quot;</span><span class="s2">].</span><span class="s1">append</span><span class="s2">(</span><span class="s1">str</span><span class="s2">(</span><span class="s1">e</span><span class="s2">))</span>
+            <span class="s0">return </span><span class="s1">resultado</span>
+
+        <span class="s5"># 2. Contar archivos generados</span>
+        <span class="s1">patron </span><span class="s2">= </span><span class="s3">r&quot;ARCHIVO:\s*(.+?)\n```&quot;</span>
+        <span class="s1">archivos </span><span class="s2">= </span><span class="s1">re</span><span class="s2">.</span><span class="s1">findall</span><span class="s2">(</span><span class="s1">patron</span><span class="s2">, </span><span class="s1">respuesta</span><span class="s2">)</span>
+        <span class="s1">resultado</span><span class="s2">[</span><span class="s3">&quot;archivos_generados&quot;</span><span class="s2">] = </span><span class="s1">len</span><span class="s2">(</span><span class="s1">archivos</span><span class="s2">)</span>
+
+        <span class="s5"># 3. Medir coherencia con la arquitectura esperada</span>
+        <span class="s1">esperados </span><span class="s2">= </span><span class="s1">set</span><span class="s2">(</span><span class="s1">arquitectura</span><span class="s2">[</span><span class="s3">&quot;archivos&quot;</span><span class="s2">])</span>
+        <span class="s1">generados </span><span class="s2">= </span><span class="s1">set</span><span class="s2">(</span><span class="s1">archivos</span><span class="s2">)</span>
+
+        <span class="s1">interseccion </span><span class="s2">= </span><span class="s1">len</span><span class="s2">(</span><span class="s1">esperados</span><span class="s2">.</span><span class="s1">intersection</span><span class="s2">(</span><span class="s1">generados</span><span class="s2">))</span>
+        <span class="s1">resultado</span><span class="s2">[</span><span class="s3">&quot;coherencia&quot;</span><span class="s2">] = </span><span class="s1">interseccion </span><span class="s2">/ </span><span class="s1">len</span><span class="s2">(</span><span class="s1">esperados</span><span class="s2">)</span>
+
+        <span class="s0">return </span><span class="s1">resultado</span>
+</pre>
+</body>
+</html>

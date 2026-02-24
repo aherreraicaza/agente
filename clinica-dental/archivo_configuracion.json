@@ -1,0 +1,32 @@
+Configuración inicial del sistema de despliegue automático
+
+{
+    "despliegueAutomatico": {
+        "aplicacion": "clínica_dental",
+        "servidor": "http://192.168.1.1",
+        "puerto": 8080,
+        "usuario": "clínica_dental",
+        "clave": "clasecón"
+    },
+    "notificaciones": {
+        "email": "info@clínicadental.com",
+        "sms": "+123456789"
+    },
+    "auditoría": {
+        "usuario": "administrador",
+        "clave": "administrador"
+    }
+}
+
+============================================================
+3) ACCIONES
+============================================================
+acciones:
+- ACTION: GENERAR_PROYECTO(despliegue_automático)
+Generar el proyecto de despliegue automático con la configuración inicial.
+- ACTION: USAR_IA_CODIGO(despliegueAutomatico.clínicadental)
+Implementar el código de despliegue automático utilizando la herramienta de IA Code.
+- ACTION: USAR_IA_TEXTO(despliegueAutomatico.notificaciones)
+Configurar las notificaciones de error y excepción utilizando la herramienta de IA Text.
+- ACTION: USAR_IA_IMAGEN(despliegueAutomatico.auditoría)
+Configurar la auditoría del sistema utilizando la herramienta de IA Image.

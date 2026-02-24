@@ -1,0 +1,8 @@
+json
+{
+  "nombre": "Internet",
+  "descripcion": "La Red Global",
+  "imagenes": ["imagen.jpg"]
+}
+
+ARCHIVO: README.md

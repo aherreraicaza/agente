@@ -1,0 +1,28 @@
+```json
+[
+    {
+        "titulo": "Diagnóstico 1",
+        "descripcion": "El paciente presenta síntomas de dolor de cabeza y fiebre.",
+        "recomendaciones": "Se debe consultar a un médico para determinar la causa del dolor de cabeza y fiebre."
+    },
+    {
+        "titulo": "Diagnóstico 2",
+        "descripcion": "El paciente presenta síntomas de dolor abdominal y vómitos.",
+        "recomendaciones": "Se debe consultar a un médico para determinar la causa del dolor abdominal y vómitos."
+    },
+    {
+        "titulo": "Diagnóstico 3",
+        "descripcion": "El paciente presenta síntomas de dolor de espalda y fatiga.",
+        "recomendaciones": "Se debe consultar a un médico para determinar la causa del dolor de espalda y fatiga."
+    }
+]
+```
+
+============================================================
+3) ACCIONES
+============================================================
+ACTIONS:
+- ACTION: CONSULTAR_API_PACIENTES(buscarPaciente(nombre, apellido))
+- ACTION: CONSULTAR_API_DIAGNÓSTICOS(generarDiagnóstico(sintomas))
+- ACTION: USAR_IA_CODIGO("Paciente: ${nombre} ${apellido}; Diagnóstico: ${titulo}")
+- ACTION: USAR_IA_TEXTO("El paciente ${nombre} ${apellido} tiene el diagnóstico de ${titulo}.")

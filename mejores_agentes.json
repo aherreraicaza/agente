@@ -1,0 +1,20 @@
+[
+    {
+        "id": "73db6399",
+        "parametros": {
+            "creatividad": 0.7519691799848135,
+            "precision": 0.820950739987421,
+            "estructura": 0.4952430013453514
+        },
+        "fitness": 5.4
+    },
+    {
+        "id": "d0d4debb",
+        "parametros": {
+            "creatividad": 0.6114334571158804,
+            "precision": 0.3999939117373768,
+            "estructura": 0.6735462090825657
+        },
+        "fitness": 0.0
+    }
+]

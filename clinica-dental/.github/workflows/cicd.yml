@@ -1,0 +1,47 @@
+name: CI/CD Clinica Dental
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v2
+
+      - name: Instalar dependencias
+        run: npm install
+
+      - name: Ejecutar pruebas
+        run: npm run test
+
+      - name: Generar informe de pruebas
+        run: npm run test -- --coverage --reporter=jest-html-reporter
+
+      - name: Construir proyecto
+        run: npm run build
+
+      - name: Subir proyecto a producción
+        run: npm run deploy
+        uses: appleboy/build-action@master
+        with:
+          dir: ./build
+
+      - name: Desplegar proyecto en producción
+        uses: appleboy/deploy-action@master
+        with:
+          dir: ./build
+          domain: example.com
+
+============================================================
+3) ACCIONES
+============================================================
+ACTIONS:
+- ACTION: NUEVA_CLASE(nombre_clase)
+- ACTION: USAR_IA_CODIGO(ejecutar_pruebas)
+- ACTION: USAR_IA_TEXTO(generar_informe_pruebas)
+- ACTION: USAR_IA_IMAGEN(construir_proyecto)
+- ACTION: USAR_IA_IMAGEN(subir_proyecto_en_produccion)

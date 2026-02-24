@@ -1,0 +1,5 @@
+# Ignorar archivos de Git
+*.log
+*.tmp
+/node_modules/
+/public/

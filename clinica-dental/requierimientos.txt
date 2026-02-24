@@ -1,0 +1,10 @@
+```
+# Requisitos para la aplicación de escritorio
+* Debe ser capaz de agregar pacientes a la base de datos
+* Debe ser capaz de listar pacientes en la base de datos
+* Debe ser capaz de cerrar la ventana
+* Debe utilizar una interfaz gráfica sencilla y atractiva
+* Debe ser compatible con Windows y Mac OS
+* Debe utilizar Python como lenguaje de programación
+* Debe utilizar Tkinter como biblioteca para la interfaz gráfica
+```

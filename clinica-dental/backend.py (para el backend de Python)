@@ -1,0 +1,35 @@
+```python
+from flask import Flask, request, jsonify
+
+app = Flask(__name__)
+
+# Ruta para recibir la reserva de cita
+@app.route("/reserva", methods=["POST"])
+def recibir_reserva():
+    datos = request.get_json()
+    nombre = datos["nombre"]
+    correo = datos["correo"]
+    fecha = datos["fecha"]
+    hora = datos["hora"]
+
+    # Enviar una confirmación de reserva por correo electrónico
+    import smtplib
+    from email.mime.multipart import MIMEMultipart
+    from email.mime.text import MIMEText
+
+    msg = MIMEMultipart()
+    msg["Subject"] = "Reserva de Cita"
+    msg["From"] = "info@clindicadentalempresarial.com"
+    msg["To"] = datos["correo"]
+
+    cuerpo = f"Queremos agradecerte por tu interés en nuestra clínica dental. Estamos muy contentos de poder ayudarte con tu cita para el {fecha} a las {hora}."
+    msg.attach(MIMEText(cuerpo, "plain"))
+
+    servidor = smtplib.SMTP("smtp.gmail.com", 587)
+    servidor.starttls()
+    servidor.login(msg["From"], "contraseña")
+    servidor.sendmail(msg["From"], msg["To"], msg.as_string())
+    servidor.quit()
+
+    return jsonify({"estado": "OK"})
+```

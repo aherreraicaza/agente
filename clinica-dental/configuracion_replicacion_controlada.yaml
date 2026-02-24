@@ -1,0 +1,10 @@
+[Este archivo contendrá la configuración de replicación controlada en formato YAML, incluyendo la descripción de la conexión de replica y la configuración de sincronización.]
+
+============================================================
+3) ACCIONES
+============================================================
+ACTIONS:
+- ACTION: CREAR_BASE_DE_DATOS(requisitos_replicacion_controlada)
+- ACTION: INSTALAR_SOFTWARE_GESTION_BASE_DE_DATOS(descripcion)
+- ACTION: CONFIGURAR_SISTEMA_DE_COPIA_DE_SEGURIDAD(descripcion)
+- ACTION: CREAR_CONEXION_REPICA(configuracion_replicacion_controlada)

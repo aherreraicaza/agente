@@ -1,0 +1,23 @@
+```html
+{% extends 'base.html' %}
+
+{% block contenido %}
+  <h1>Atenciones de la Clínica Dental {{ clínica_dental.nombre }}</h1>
+  <ul>
+    {% for atencion in atenciones %}
+      <li>{{ atencion.fecha_atencion }} - {{ atencion.hora_atencion }}</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
+```
+
+============================================================
+3) ACCIONES
+============================================================
+ACTIONS:
+- ACTION: GENERAR_PROYECTO(clinica_dental)
+- ACTION: USAR_IA_CODIGO(Diseñar la estructura de base de datos para almacenar información de cada clínica dental)
+- ACTION: USAR_IA_TEXTO(Crear la lógica para manejar la información de cada clínica dental)
+- ACTION: USAR_IA_IMAGEN(Crear la interface de usuario para visualizar la información de cada clínica dental)
+
+Nota: La IA que se usará en este caso será una IA de aprendizaje automático que puede ser entrenada con datos reales para mejorar la precisión de las predicciones. La IA puede ser utilizada en varios pasos del proyecto para mejorar la eficiencia y la precisión de las tareas.

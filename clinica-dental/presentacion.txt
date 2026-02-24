@@ -1,0 +1,20 @@
+text
+            Parámetros evolutivos:
+            - Creatividad: 0.75
+            - Precisión: 0.82
+            - Estructura: 0.50
+
+            Reglas para navegación en Internet:
+            - La información se transmite a través de paquetes de datos que viajan por la red
+            - Los paquetes de datos se identifican mediante direcciones IP (Internet Protocol)
+            - Los dispositivos que se conectan a la red se llaman nodos
+
+            Funcionamiento básico de Internet:
+            - Los usuarios envían solicitudes a servidores web
+            - Los servidores web procesan las solicitudes y envían páginas web a los usuarios
+            - Los usuarios pueden interactuar con las páginas web utilizando formularios y enlaces
+
+            Terminología básica:
+            - Protocolo: un conjunto de reglas para la comunicación entre dispositivos
+            - Router: un dispositivo que guía el tráfico de red
+            - ISP (Proveedor de Servicios de Internet): una empresa que proporciona acceso a Internet

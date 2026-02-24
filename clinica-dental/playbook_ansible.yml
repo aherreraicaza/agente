@@ -1,0 +1,16 @@
+---
+- name: Configurar servidor
+  hosts: localhost
+  become: yes
+
+  tasks:
+  - name: Instalar Apache
+    apt:
+      name: apache2
+      state: present
+
+  - name: Configurar Apache
+    template:
+      src: templates/apache.conf.j2
+      dest: /etc/apache2/apache.conf
+      mode: '0644'

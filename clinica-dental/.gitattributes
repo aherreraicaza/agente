@@ -1,0 +1,4 @@
+# Configurar attributos para Git
+*.html linguist-primary-file: true
+*.css linguist-primary-file: true
+*.js linguist-primary-file: true

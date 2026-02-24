@@ -1,0 +1,22 @@
+```json
+[
+    {
+        "nombre": "Juan",
+        "apellido": "Pérez",
+        "edad": 30,
+        "sexo": "Masculino"
+    },
+    {
+        "nombre": "María",
+        "apellido": "González",
+        "edad": 25,
+        "sexo": "Femenino"
+    },
+    {
+        "nombre": "Carlos",
+        "apellido": "Martínez",
+        "edad": 40,
+        "sexo": "Masculino"
+    }
+]
+```

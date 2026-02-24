@@ -1,0 +1,6 @@
+# Configuración del servidor
+servidor: debian 11
+red: 10.0.0.0/24
+puerto: 22
+usuario: admin
+clave: password

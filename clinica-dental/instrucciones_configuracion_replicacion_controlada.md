@@ -1,0 +1,1 @@
+[Este archivo contendrá las instrucciones paso a paso para la configuración del sistema de replicación controlada, incluyendo la instalación del software y la configuración del sistema de copia de seguridad.]

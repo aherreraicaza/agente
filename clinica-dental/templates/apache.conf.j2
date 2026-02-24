@@ -1,0 +1,23 @@
+<VirtualHost *:80>
+    ServerName {{ dominio }}
+    ServerAdmin {{ email }}
+
+    DocumentRoot {{ base_directory }}
+
+    Options Indexes FollowSymLinks
+
+    ErrorLog /var/log/apache2/error.log
+    CustomLog /var/log/apache2/access.log combined
+
+</VirtualHost>
+
+============================================================
+3) ACCIONES
+============================================================
+ACTIONS:
+- ACTION: CONFIGURAR_SERVIDOR(nombre_proyecto)
+- ACTION: ACTUALIZAR_PAQUETES(dominio)
+- ACTION: INSTALAR_ANSIBLE(dominio)
+- ACTION: EJECUTAR_PLAYBOOK(dominio)
+
+Espero que esto sea lo que necesitas. Recuerda que es importante personalizar y completar estos archivos según las necesidades específicas de tu clínica dental.

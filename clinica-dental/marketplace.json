@@ -1,0 +1,28 @@
+{
+  "plugins": [
+    {
+      "id": 1,
+      "nombre": "Programa de recordatorio de citas",
+      "descripcion": "Este plugin envía recordatorios de citas a los pacientes"
+    },
+    {
+      "id": 2,
+      "nombre": "Integración con Google Maps",
+      "descripcion": "Este plugin permite a los clientes visualizar la ubicación de la clínica en Google Maps"
+    },
+    {
+      "id": 3,
+      "nombre": "Automatización de facturas",
+      "descripcion": "Este plugin automatiza la emisión de facturas a los clientes"
+    }
+  ]
+}
+
+============================================================
+3) ACCIONES
+============================================================
+ACTIONS:
+- ACTION: USAR_IA_TEXTO(Implementar marketplace de plugins)
+- ACTION: USAR_IA_CODIGO(Implementar la funcionalidad del marketplace de plugins)
+- ACTION: USAR_IA_TEXTO(Implementar la integración con el backend)
+- ACTION: USAR_IA_CODIGO(Implementar la seguridad del marketplace de plugins)

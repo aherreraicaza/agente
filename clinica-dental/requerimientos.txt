@@ -1,0 +1,7 @@
+Establecer los objetivos y requerimientos del proyecto de despliegue automático para la clínica dental
+
+La aplicación deberá tener capacidad para realizar la siguiente serie de tareas:
+- Despliegue automático de aplicaciones web.
+- Actualización automática del sitio web.
+- Notificación de errores y excepciones.
+- Gestión de logs y auditoría de la aplicación.

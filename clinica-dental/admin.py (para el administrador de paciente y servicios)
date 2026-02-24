@@ -1,0 +1,36 @@
+```python
+from tkinter import Tk, Label, Button, Entry, OptionMenu, StringVar
+
+# Crear ventana del administrador
+ventana = Tk()
+ventana.title("Administrador")
+
+# Etiquetas
+etiqueta_paciente = Label(ventana, text="Paciente:")
+etiqueta_paciente.grid(row=0, column=0)
+
+etiqueta_servicio = Label(ventana, text="Servicio:")
+etiqueta_servicio.grid(row=1, column=0)
+
+# Entradas
+entrada_paciente = Entry(ventana)
+entrada_paciente.grid(row=0, column=1)
+
+entrada_servicio = OptionMenu(ventana, StringVar(), "atención_odontológica", "diagnóstico_tratamiento", "implantes_dentales", "rehabilitación_dental")
+entrada_servicio.grid(row=1, column=1)
+
+# Botón
+boton_guardar = Button(ventana, text="Guardar")
+boton_guardar.grid(row=2, column=0, columnspan=2)
+
+# Mostrar ventana del administrador
+ventana.mainloop()
+```
+============================================================
+3) ACCIONES
+============================================================
+ACTIONS:
+- ACTION: USAR_IA_TEXTO(describir la funcionalidad de la clínica dental)
+- ACTION: USAR_IA_IMAGEN(describir la importancia de la higiene bucal)
+- ACTION: USAR_IA_CODIGO(describir los pasos para obtener una cita en la clínica dental)
+- ACTION: GENERAR_PROYECTO(clinicadentalempresarial)

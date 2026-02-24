@@ -1,0 +1,196 @@
+<html>
+<head>
+<title>motor_coordinacion.py</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #2aacb8;}
+.s5 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+motor_coordinacion.py</font>
+</center></td></tr></table>
+<pre><span class="s0">class </span><span class="s1">MotorCoordinacion</span><span class="s2">:</span>
+
+    <span class="s0">def </span><span class="s1">__init__</span><span class="s2">(</span><span class="s1">self</span><span class="s2">, </span><span class="s1">parametros</span><span class="s2">=</span><span class="s0">None</span><span class="s2">):</span>
+        <span class="s1">self</span><span class="s2">.</span><span class="s1">parametros </span><span class="s2">= </span><span class="s1">parametros </span><span class="s0">or </span><span class="s2">{</span>
+            <span class="s3">&quot;creatividad&quot;</span><span class="s2">: </span><span class="s4">0.5</span><span class="s2">,</span>
+            <span class="s3">&quot;precision&quot;</span><span class="s2">: </span><span class="s4">0.5</span><span class="s2">,</span>
+            <span class="s3">&quot;estructura&quot;</span><span class="s2">: </span><span class="s4">0.5</span>
+        <span class="s2">}</span>
+
+    <span class="s5"># ============================================================</span>
+    <span class="s5"># 1. ANALIZAR LA PETICIÓN (PROFESIONAL)</span>
+    <span class="s5"># ============================================================</span>
+    <span class="s0">def </span><span class="s1">analizar</span><span class="s2">(</span><span class="s1">self</span><span class="s2">, </span><span class="s1">peticion</span><span class="s2">):</span>
+        <span class="s1">peticion_lower </span><span class="s2">= </span><span class="s1">peticion</span><span class="s2">.</span><span class="s1">lower</span><span class="s2">()</span>
+
+        <span class="s5"># ----- Tipos de texto -----</span>
+        <span class="s1">es_presentacion </span><span class="s2">= </span><span class="s3">&quot;presentación&quot; </span><span class="s0">in </span><span class="s1">peticion_lower </span><span class="s0">or </span><span class="s3">&quot;presentacion&quot; </span><span class="s0">in </span><span class="s1">peticion_lower</span>
+        <span class="s1">es_guion </span><span class="s2">= </span><span class="s3">&quot;guion&quot; </span><span class="s0">in </span><span class="s1">peticion_lower </span><span class="s0">or </span><span class="s3">&quot;guión&quot; </span><span class="s0">in </span><span class="s1">peticion_lower</span>
+        <span class="s1">es_resumen </span><span class="s2">= </span><span class="s3">&quot;resumen&quot; </span><span class="s0">in </span><span class="s1">peticion_lower</span>
+        <span class="s1">es_explicacion </span><span class="s2">= </span><span class="s3">&quot;explica&quot; </span><span class="s0">in </span><span class="s1">peticion_lower </span><span class="s0">or </span><span class="s3">&quot;explicación&quot; </span><span class="s0">in </span><span class="s1">peticion_lower</span>
+
+        <span class="s1">es_texto </span><span class="s2">= </span><span class="s1">es_presentacion </span><span class="s0">or </span><span class="s1">es_guion </span><span class="s0">or </span><span class="s1">es_resumen </span><span class="s0">or </span><span class="s1">es_explicacion</span>
+
+        <span class="s5"># ----- Proyectos web -----</span>
+        <span class="s1">es_web </span><span class="s2">= </span><span class="s1">any</span><span class="s2">(</span><span class="s1">x </span><span class="s0">in </span><span class="s1">peticion_lower </span><span class="s0">for </span><span class="s1">x </span><span class="s0">in </span><span class="s2">[</span>
+            <span class="s3">&quot;web&quot;</span><span class="s2">, </span><span class="s3">&quot;html&quot;</span><span class="s2">, </span><span class="s3">&quot;css&quot;</span><span class="s2">, </span><span class="s3">&quot;js&quot;</span><span class="s2">, </span><span class="s3">&quot;sitio&quot;</span><span class="s2">, </span><span class="s3">&quot;página&quot;</span><span class="s2">, </span><span class="s3">&quot;pagina&quot;</span>
+        <span class="s2">])</span>
+
+        <span class="s5"># ----- Proyectos especiales -----</span>
+        <span class="s1">es_clinica </span><span class="s2">= </span><span class="s3">&quot;clínica&quot; </span><span class="s0">in </span><span class="s1">peticion_lower </span><span class="s0">or </span><span class="s3">&quot;dental&quot; </span><span class="s0">in </span><span class="s1">peticion_lower</span>
+        <span class="s1">es_portafolio </span><span class="s2">= </span><span class="s3">&quot;portafolio&quot; </span><span class="s0">in </span><span class="s1">peticion_lower </span><span class="s0">or </span><span class="s3">&quot;portfolio&quot; </span><span class="s0">in </span><span class="s1">peticion_lower</span>
+        <span class="s1">es_tienda </span><span class="s2">= </span><span class="s3">&quot;tienda&quot; </span><span class="s0">in </span><span class="s1">peticion_lower </span><span class="s0">or </span><span class="s3">&quot;ecommerce&quot; </span><span class="s0">in </span><span class="s1">peticion_lower</span>
+
+        <span class="s0">return </span><span class="s2">{</span>
+            <span class="s3">&quot;objetivo&quot;</span><span class="s2">: </span><span class="s1">peticion</span><span class="s2">,</span>
+            <span class="s3">&quot;es_texto&quot;</span><span class="s2">: </span><span class="s1">es_texto</span><span class="s2">,</span>
+            <span class="s3">&quot;es_presentacion&quot;</span><span class="s2">: </span><span class="s1">es_presentacion</span><span class="s2">,</span>
+            <span class="s3">&quot;es_guion&quot;</span><span class="s2">: </span><span class="s1">es_guion</span><span class="s2">,</span>
+            <span class="s3">&quot;es_resumen&quot;</span><span class="s2">: </span><span class="s1">es_resumen</span><span class="s2">,</span>
+            <span class="s3">&quot;es_explicacion&quot;</span><span class="s2">: </span><span class="s1">es_explicacion</span><span class="s2">,</span>
+            <span class="s3">&quot;es_web&quot;</span><span class="s2">: </span><span class="s1">es_web</span><span class="s2">,</span>
+            <span class="s3">&quot;es_clinica&quot;</span><span class="s2">: </span><span class="s1">es_clinica</span><span class="s2">,</span>
+            <span class="s3">&quot;es_portafolio&quot;</span><span class="s2">: </span><span class="s1">es_portafolio</span><span class="s2">,</span>
+            <span class="s3">&quot;es_tienda&quot;</span><span class="s2">: </span><span class="s1">es_tienda</span>
+        <span class="s2">}</span>
+    <span class="s5"># ============================================================</span>
+    <span class="s5"># 2. DEFINIR ARQUITECTURA (PROFESIONAL)</span>
+    <span class="s5"># ============================================================</span>
+    <span class="s0">def </span><span class="s1">diseñar_arquitectura</span><span class="s2">(</span><span class="s1">self</span><span class="s2">, </span><span class="s1">analisis</span><span class="s2">):</span>
+
+        <span class="s5"># Si es texto → NO generar proyecto web</span>
+        <span class="s0">if </span><span class="s1">analisis</span><span class="s2">[</span><span class="s3">&quot;es_texto&quot;</span><span class="s2">]:</span>
+            <span class="s0">return </span><span class="s2">{</span><span class="s3">&quot;archivos&quot;</span><span class="s2">: [</span><span class="s3">&quot;presentacion.txt&quot;</span><span class="s2">]}</span>
+
+        <span class="s5"># Arquitectura base</span>
+        <span class="s1">archivos </span><span class="s2">= [</span><span class="s3">&quot;README.md&quot;</span><span class="s2">, </span><span class="s3">&quot;config.json&quot;</span><span class="s2">]</span>
+
+        <span class="s5"># ----- Proyecto web general -----</span>
+        <span class="s0">if </span><span class="s1">analisis</span><span class="s2">[</span><span class="s3">&quot;es_web&quot;</span><span class="s2">]:</span>
+            <span class="s1">archivos </span><span class="s2">+= [</span><span class="s3">&quot;index.html&quot;</span><span class="s2">, </span><span class="s3">&quot;style.css&quot;</span><span class="s2">, </span><span class="s3">&quot;script.js&quot;</span><span class="s2">]</span>
+
+        <span class="s5"># ----- Proyecto de clínica -----</span>
+        <span class="s0">if </span><span class="s1">analisis</span><span class="s2">[</span><span class="s3">&quot;es_clinica&quot;</span><span class="s2">]:</span>
+            <span class="s1">archivos</span><span class="s2">.</span><span class="s1">append</span><span class="s2">(</span><span class="s3">&quot;clinica.json&quot;</span><span class="s2">)</span>
+
+        <span class="s5"># ----- Proyecto de portafolio -----</span>
+        <span class="s0">if </span><span class="s1">analisis</span><span class="s2">[</span><span class="s3">&quot;es_portafolio&quot;</span><span class="s2">]:</span>
+            <span class="s1">archivos</span><span class="s2">.</span><span class="s1">append</span><span class="s2">(</span><span class="s3">&quot;portafolio.json&quot;</span><span class="s2">)</span>
+
+        <span class="s5"># ----- Proyecto de tienda / ecommerce -----</span>
+        <span class="s0">if </span><span class="s1">analisis</span><span class="s2">[</span><span class="s3">&quot;es_tienda&quot;</span><span class="s2">]:</span>
+            <span class="s1">archivos</span><span class="s2">.</span><span class="s1">append</span><span class="s2">(</span><span class="s3">&quot;productos.json&quot;</span><span class="s2">)</span>
+            <span class="s1">archivos</span><span class="s2">.</span><span class="s1">append</span><span class="s2">(</span><span class="s3">&quot;carrito.js&quot;</span><span class="s2">)</span>
+
+        <span class="s0">return </span><span class="s2">{</span><span class="s3">&quot;archivos&quot;</span><span class="s2">: </span><span class="s1">archivos</span><span class="s2">}</span>
+
+    <span class="s5"># ============================================================</span>
+    <span class="s5"># 3. GENERAR INSTRUCCIONES PARA EL MODELO (PROFESIONAL)</span>
+    <span class="s5"># ============================================================</span>
+    <span class="s0">def </span><span class="s1">generar_instrucciones</span><span class="s2">(</span><span class="s1">self</span><span class="s2">, </span><span class="s1">analisis</span><span class="s2">, </span><span class="s1">arquitectura</span><span class="s2">):</span>
+
+        <span class="s1">c </span><span class="s2">= </span><span class="s1">self</span><span class="s2">.</span><span class="s1">parametros</span><span class="s2">[</span><span class="s3">&quot;creatividad&quot;</span><span class="s2">]</span>
+        <span class="s1">p </span><span class="s2">= </span><span class="s1">self</span><span class="s2">.</span><span class="s1">parametros</span><span class="s2">[</span><span class="s3">&quot;precision&quot;</span><span class="s2">]</span>
+        <span class="s1">e </span><span class="s2">= </span><span class="s1">self</span><span class="s2">.</span><span class="s1">parametros</span><span class="s2">[</span><span class="s3">&quot;estructura&quot;</span><span class="s2">]</span>
+
+        <span class="s5"># ------------------------------------------------------------</span>
+        <span class="s5"># MODO TEXTO (presentación, guion, resumen, explicación)</span>
+        <span class="s5"># ------------------------------------------------------------</span>
+        <span class="s0">if </span><span class="s1">analisis</span><span class="s2">[</span><span class="s3">&quot;es_texto&quot;</span><span class="s2">]:</span>
+            <span class="s0">return </span><span class="s3">f&quot;&quot;&quot;</span>
+<span class="s3">El usuario ha pedido un contenido textual: </span><span class="s0">{</span><span class="s1">analisis</span><span class="s2">[</span><span class="s3">'objetivo'</span><span class="s2">]</span><span class="s0">}</span>
+
+<span class="s3">Debes generar SOLO el archivo presentacion.txt</span>
+<span class="s3">NO generes HTML, CSS, JS, imágenes ni carpetas.</span>
+
+<span class="s3">Formato obligatorio:</span>
+<span class="s3">ARCHIVO: presentacion.txt</span>
+<span class="s3">contenido del texto solicitado</span>
+
+<span class="s3">Parámetros evolutivos:</span>
+<span class="s3">- Creatividad: </span><span class="s0">{</span><span class="s1">c</span><span class="s0">:</span><span class="s3">.2f</span><span class="s0">}</span>
+<span class="s3">- Precisión: </span><span class="s0">{</span><span class="s1">p</span><span class="s0">:</span><span class="s3">.2f</span><span class="s0">}</span>
+<span class="s3">- Estructura: </span><span class="s0">{</span><span class="s1">e</span><span class="s0">:</span><span class="s3">.2f</span><span class="s0">}</span>
+
+<span class="s3">Reglas estrictas:</span>
+<span class="s3">- Sé claro, estructurado y profesional.</span>
+<span class="s3">- No inventes archivos.</span>
+<span class="s3">- No generes carpetas.</span>
+<span class="s3">- No incluyas comentarios fuera del archivo.</span>
+<span class="s3">&quot;&quot;&quot;</span><span class="s2">.</span><span class="s1">strip</span><span class="s2">()</span>
+
+        <span class="s5"># ------------------------------------------------------------</span>
+        <span class="s5"># MODO PROYECTO (HTML, CSS, JS)</span>
+        <span class="s5"># ------------------------------------------------------------</span>
+        <span class="s1">lista_archivos </span><span class="s2">= </span><span class="s3">&quot;</span><span class="s0">\n</span><span class="s3">&quot;</span><span class="s2">.</span><span class="s1">join</span><span class="s2">(</span><span class="s3">f&quot;- </span><span class="s0">{</span><span class="s1">a</span><span class="s0">}</span><span class="s3">&quot; </span><span class="s0">for </span><span class="s1">a </span><span class="s0">in </span><span class="s1">arquitectura</span><span class="s2">[</span><span class="s3">&quot;archivos&quot;</span><span class="s2">])</span>
+
+        <span class="s0">return </span><span class="s3">f&quot;&quot;&quot;</span>
+<span class="s3">El usuario ha pedido: </span><span class="s0">{</span><span class="s1">analisis</span><span class="s2">[</span><span class="s3">'objetivo'</span><span class="s2">]</span><span class="s0">}</span>
+
+<span class="s3">Debes generar SOLO los archivos definidos por el motor interno.</span>
+
+<span class="s3">Arquitectura obligatoria:</span>
+<span class="s0">{</span><span class="s1">lista_archivos</span><span class="s0">}</span>
+
+<span class="s3">Formato obligatorio por archivo:</span>
+<span class="s3">ARCHIVO: nombre.ext</span>
+<span class="s3">contenido del archivo</span>
+
+<span class="s3">Parámetros evolutivos:</span>
+<span class="s3">- Creatividad: </span><span class="s0">{</span><span class="s1">c</span><span class="s0">:</span><span class="s3">.2f</span><span class="s0">}</span>
+<span class="s3">- Precisión: </span><span class="s0">{</span><span class="s1">p</span><span class="s0">:</span><span class="s3">.2f</span><span class="s0">}</span>
+<span class="s3">- Estructura: </span><span class="s0">{</span><span class="s1">e</span><span class="s0">:</span><span class="s3">.2f</span><span class="s0">}</span>
+
+<span class="s3">Reglas estrictas:</span>
+<span class="s3">- NO uses frameworks.</span>
+<span class="s3">- NO generes carpetas.</span>
+<span class="s3">- Usa SOLO HTML, CSS y JavaScript puro.</span>
+<span class="s3">- Cada archivo debe estar correctamente cerrado.</span>
+<span class="s3">- No incluyas comentarios fuera de los bloques de archivo.</span>
+<span class="s3">- No inventes archivos adicionales.</span>
+<span class="s3">&quot;&quot;&quot;</span><span class="s2">.</span><span class="s1">strip</span><span class="s2">()</span>
+
+
+
+
+
+
+
+
+
+<span class="s5"># ============================================================</span>
+<span class="s5"># MOTOR DE COORDINACIÓN COMPLETADO</span>
+<span class="s5"># ============================================================</span>
+
+<span class="s5"># Este motor está diseñado para:</span>
+<span class="s5"># - Analizar peticiones del usuario</span>
+<span class="s5"># - Definir arquitecturas dinámicas</span>
+<span class="s5"># - Generar instrucciones profesionales para el modelo</span>
+<span class="s5"># - Adaptarse a parámetros evolutivos</span>
+<span class="s5"># - Integrarse con todos los modos del agente principal</span>
+
+<span class="s5"># Si en el futuro deseas añadir:</span>
+<span class="s5"># - Nuevos tipos de proyectos</span>
+<span class="s5"># - Nuevas arquitecturas</span>
+<span class="s5"># - Nuevos modos de generación</span>
+<span class="s5"># - Nuevos parámetros evolutivos</span>
+
+<span class="s5"># Solo necesitas ampliar los métodos:</span>
+<span class="s5">#   analizar()</span>
+<span class="s5">#   diseñar_arquitectura()</span>
+<span class="s5">#   generar_instrucciones()</span>
+
+<span class="s5"># El resto del sistema ya está preparado para crecer.</span>
+
+</pre>
+</body>
+</html>

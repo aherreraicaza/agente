@@ -1,0 +1,16 @@
+{
+  "nombre_proyecto": "clinica_dental_moderna",
+  "autor": "Tu nombre",
+  "descripcion": "Desarrollo de un sitio web para una clínica dental moderna",
+  "version": "1.0",
+  "dependencias": ["HTML", "CSS", "JavaScript"]
+}
+
+============================================================
+3) ACCIONES
+============================================================
+ACTIONS:
+- ACTION: GENERAR_PROYECTO(clinica_dental_moderna)
+- ACTION: USAR_IA_CODIGO(diseñar_interfaces_usuario)
+- ACTION: USAR_IA_TEXTO(escribir_contenido)
+- ACTION: USAR_IA_IMAGEN(obtener_fotos)

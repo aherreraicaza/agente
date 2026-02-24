@@ -1,0 +1,12 @@
+```html
+{% extends 'base.html' %}
+
+{% block contenido %}
+  <h1>Clínicas Dentales</h1>
+  <ul>
+    {% for clinica_dental in clinicas_dentales %}
+      <li>{{ clinica_dental.nombre }} ({{ clinica_dental.direccion }})</li>
+    {% endfor %}
+  </ul>
+{% endblock %}
+```

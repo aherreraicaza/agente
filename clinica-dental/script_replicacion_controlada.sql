@@ -1,0 +1,1 @@
+[Este archivo contendrá el script de SQL que crea la estructura de la base de datos de replicación y la implementa en el servidor.]

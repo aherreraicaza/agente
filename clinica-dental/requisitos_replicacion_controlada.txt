@@ -1,0 +1,1 @@
+[Este archivo contendrá la especificación de los requisitos para la replicación controlada, incluyendo la descripción del sistema de replicación y los objetivos que se pretenden alcanzar.]
